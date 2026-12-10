@@ -1,71 +1,71 @@
 # Five Nights at Freddy's – Archipelago
 
-*[Version française](README_FR.md)*
+*[English version](README_EN.md)*
 
-[Archipelago](https://archipelago.gg) worlds and clients for **Five Nights at Freddy's 1, 2, 3 and 4** (Steam versions).
+Des mondes et des clients [Archipelago](https://archipelago.gg) pour **Five Nights at Freddy's 1, 2, 3 et 4** (versions Steam).
 
-Your abilities (doors, lights, cameras, mask…) are shuffled into the multiworld. Until you receive one, the
-client **blocks it inside the game**. There is no mod and no game file is changed: the client reads the game's memory and filters
-your mouse and keyboard. Checks (nights, hours, jumpscares, extras) are sent automatically.
+Tes capacités (portes, lumières, caméras, masque…) sont mélangées dans le multiworld. Tant que tu ne les as pas reçues,
+le client **les bloque dans le jeu**. Il n'y a aucun mod et aucun fichier du jeu n'est modifié : le client lit la mémoire du jeu et filtre
+la souris et le clavier. Les checks (nuits, heures, jumpscares, bonus) partent tout seuls.
 
-## Games
+## Jeux
 
-| Game | APWorld | Abilities (items) | Extra checks (options) | `last_night` |
+| Jeu | APWorld | Capacités (objets) | Checks en plus (options) | `last_night` |
 |---|---|---|---|---|
-| FNAF 1 | `fnaf1.apworld` | Left Door, Right Door, Left Light, Right Light, Camera Monitor | jumpscares (Bonnie, Chica, Foxy, Freddy, Freddy after a power outage), Golden Freddy (Custom Night 1/9/8/7), honking Freddy's nose on the office poster | 2 to 6 (6 = Night 6) |
-| FNAF 2 | `fnaf2.apworld` | Freddy Mask, Camera Monitor, Flashlight, Left Vent Light, Right Vent Light, Music Box | the 10 jumpscares (4 withered, 3 toys, Mangle, Golden Freddy, the Puppet), honking the nose, and the hardcore 666 honks | 2 to 6 (6 = Night 6) |
-| FNAF 3 | `fnaf3.apworld` | Camera Monitor, Audio Lure, Vent Seal, Reboot Audio, Reboot Cameras, Reboot Ventilation | jumpscares (Springtrap and the 4 phantoms), honking the nose, the minigame balloon and the 5 cakes | 2 to 6 (6 = the Nightmare night) |
-| FNAF 4 | `fnaf4.apworld` | Left Door, Right Door, Closet, Close Doors (Shift), Flashlight (Ctrl) | jumpscares (Nightmare Freddy, Bonnie, Chica, Foxy, Cupcake, Fredbear, Nightmare, Plushtrap), honking Freddy's nose, winning Fun with Plushtrap | 2 to 7 (6 = Night 6, 7 = Nightmare) |
+| FNAF 1 | `fnaf1.apworld` | porte gauche, porte droite, lumière gauche, lumière droite, caméras | jumpscares (Bonnie, Chica, Foxy, Freddy, Freddy après une panne), Golden Freddy (Custom Night 1/9/8/7), le nez de Freddy sur l'affiche du bureau | 2 à 6 (6 = Night 6) |
+| FNAF 2 | `fnaf2.apworld` | masque, caméras, lampe, lumière conduit gauche, lumière conduit droit, boîte à musique | les 10 jumpscares (4 withered, 3 toys, Mangle, Golden Freddy, la Marionnette), le nez, et le défi hardcore des 666 honks | 2 à 6 (6 = Night 6) |
+| FNAF 3 | `fnaf3.apworld` | caméras, leurre audio, fermeture des conduits, redémarrage audio / caméras / ventilation | jumpscares (Springtrap et les 4 fantômes), le nez, le ballon et les 5 gâteaux des mini-jeux | 2 à 6 (6 = the Nightmare night) |
+| FNAF 4 | `fnaf4.apworld` | porte gauche, porte droite, placard, fermer (Shift), lampe (Ctrl) | jumpscares (Nightmare Freddy, Bonnie, Chica, Foxy, Cupcake, Fredbear, Nightmare, Plushtrap), le nez de Freddy, gagner Fun with Plushtrap | 2 à 7 (6 = Night 6, 7 = Nightmare) |
 
-- **FNAF 1**: The Custom Night never counts as a story night.
-- **FNAF 2**: Extra traps: Music Box Jam, Dead Flashlight, Mask Malfunction. The C + D + "+" cheat is blocked.
-- **FNAF 4**: Option progressive_tools: on Night 1 your tools arrive hour by hour. The cheats menu is blocked.
+- **FNAF 1** : La Custom Night ne compte jamais comme une nuit de l'histoire.
+- **FNAF 2** : Pièges en plus : Music Box Jam, Dead Flashlight, Mask Malfunction. La triche C + D + "+" est bloquée.
+- **FNAF 4** : Option progressive_tools : en nuit 1, tes outils arrivent heure par heure. Le menu des triches est bloqué.
 
-Sister Location is **not supported** (yet).
+Sister Location n'est **pas encore pris en charge**.
 
-## Requirements
+## Ce qu'il faut
 
 - Windows
-- The **Steam** versions of the games (you must own them; they are not included here)
-- [Archipelago](https://github.com/ArchipelagoMW/Archipelago/releases) 0.6 or newer
-- [Python](https://www.python.org/downloads/) (tick "Add to PATH"), then: `py -m pip install numpy websockets`
+- Les versions **Steam** des jeux. Tu dois les posséder : ils ne sont pas fournis ici.
+- [Archipelago](https://github.com/ArchipelagoMW/Archipelago/releases) 0.6 ou plus récent
+- [Python](https://www.python.org/downloads/) (coche « Add to PATH »), puis : `py -m pip install numpy websockets`
 
 ## Installation
 
-1. Download the `.apworld` files from the [Releases](../../releases) page.
-2. Double-click each one, or copy them into the `custom_worlds` folder of Archipelago.
-3. Create your YAML: Archipelago Launcher → **Options Creator**, or start from the files in [`yamls/`](yamls).
-4. Generate the game locally (custom worlds are generated locally). You can then host it on archipelago.gg.
+1. Télécharge les fichiers `.apworld` sur la page [Releases](../../releases).
+2. Double-clique sur chacun, ou copie-les dans le dossier `custom_worlds` d'Archipelago.
+3. Crée ton YAML : Launcher Archipelago → **Options Creator**, ou pars des fichiers du dossier [`yamls/`](yamls).
+4. Génère la partie en local (obligatoire pour les mondes non officiels). Tu peux ensuite l'héberger sur archipelago.gg.
 
-## Playing
+## Jouer
 
-1. Archipelago Launcher → **FNAF N Client** → connect to the room.
-2. Windows asks to run the engine **as administrator**. Accept: it needs this to read the game and block inputs.
-3. Launch the game and play. The client window has a **Tracker** tab.
-4. If the engine did not start, type `/moteur` in the client.
+1. Launcher Archipelago → **FNAF N Client** → connecte-toi à la salle.
+2. Windows demande de lancer le moteur **en administrateur**. Accepte : c'est nécessaire pour lire le jeu et bloquer les actions.
+3. Lance le jeu et joue. La fenêtre du client a un onglet **Tracker**.
+4. Si le moteur ne s'est pas lancé, tape `/moteur` dans le client.
 
 ## Options
 
-- `last_night`, `hour_checks`, `jumpscare_checks`, `honk_check` and the game-specific extras.
-- `logic_difficulty`: `strict` / `normal` / `reckless`. Sets how many abilities the logic expects for each night.
-- `starting_abilities`: abilities you get at the start.
-- **Custom Logic (advanced)**: one option per ability. `preset` follows `logic_difficulty`, `night_N` means it is required from night N, and `never` means it is never required.
-- Traps: `trap_percentage`, `enabled_traps`, **Trap Weights (advanced)**, and `trap_duration` (`short`/`normal`/`long`).
-  - Battery Pack: cancels your next trap. Controlled by `battery_packs` and `battery_pack_percentage`.
+- `last_night`, `hour_checks`, `jumpscare_checks`, `honk_check` et les bonus propres à chaque jeu.
+- `logic_difficulty` : `strict` / `normal` / `reckless`. Règle combien de capacités la logique attend à chaque nuit.
+- `starting_abilities` : les capacités que tu as dès le départ.
+- **Custom Logic (advanced)** : une option par capacité. `preset` suit `logic_difficulty`, `night_N` veut dire qu'elle est exigée à partir de la nuit N, et `never` qu'elle n'est jamais exigée.
+- Pièges : `trap_percentage`, `enabled_traps`, **Trap Weights (advanced)** et `trap_duration` (`short`/`normal`/`long`).
+  - Battery Pack : annule ton prochain piège. Se règle avec `battery_packs` et `battery_pack_percentage`.
 - `death_link`.
 
-Very hard custom settings (few checks, many abilities required early) can make generation fail. Archipelago
-will then show an error.
+Un réglage personnalisé trop dur (peu de checks, beaucoup de capacités exigées tôt) peut faire échouer la génération.
+Archipelago affiche alors une erreur.
 
-## Good to know
+## Bon à savoir
 
-- **Antivirus**: the engine reads another program's memory and hooks the mouse and keyboard, and it runs as
-  administrator. Some antivirus programs may flag it. The full source is in [`src/`](src).
-- Cheats and secret shortcuts that would bypass a lock are blocked.
-- Clicks outside the game window (second screen, other apps) are never blocked.
-- Bugs and suggestions: open an [issue](../../issues) with the log file (`*_ap_log.txt`, in the `fnafN_moteur` folder of Archipelago).
+- **Antivirus** : le moteur lit la mémoire d'un autre programme, intercepte la souris et le clavier, et tourne en
+  administrateur. Certains antivirus peuvent s'en méfier. Tout le code source est dans [`src/`](src).
+- Les triches et raccourcis secrets qui permettraient de contourner un verrou sont bloqués.
+- Les clics hors de la fenêtre du jeu (deuxième écran, autres applications) ne sont jamais bloqués.
+- Bugs et idées : ouvre une [issue](../../issues) avec le journal (`*_ap_log.txt`, dans le dossier `fnafN_moteur` d'Archipelago).
 
-## Credits
+## Crédits
 
-Made by Mat60, with help from Claude (Anthropic). Thanks to the testers!
-Five Nights at Freddy's is © Scott Cawthon. This is a fan project, not affiliated with him.
+Fait par Mat60, avec l'aide de Claude (Anthropic). Merci aux testeurs !
+Five Nights at Freddy's © Scott Cawthon. Projet de fan, sans lien avec lui.
