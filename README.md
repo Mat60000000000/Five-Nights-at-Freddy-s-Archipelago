@@ -12,14 +12,14 @@ la souris et le clavier. Les checks (nuits, heures, jumpscares, bonus) partent t
 
 | Jeu | APWorld | Capacités (objets) | Checks en plus (options) | `last_night` |
 |---|---|---|---|---|
-| FNAF 1 | `fnaf1.apworld` | porte gauche, porte droite, lumière gauche, lumière droite, caméras | jumpscares (Bonnie, Chica, Foxy, Freddy, Freddy après une panne), Golden Freddy (Custom Night 1/9/8/7), le nez de Freddy sur l'affiche du bureau | 2 à 6 (6 = Night 6) |
-| FNAF 2 | `fnaf2.apworld` | masque, caméras, lampe, lumière conduit gauche, lumière conduit droit, boîte à musique | les 10 jumpscares (4 withered, 3 toys, Mangle, Golden Freddy, la Marionnette), le nez, et le défi hardcore des 666 honks | 2 à 6 (6 = Night 6) |
-| FNAF 3 | `fnaf3.apworld` | caméras, leurre audio, fermeture des conduits, redémarrage audio / caméras / ventilation | jumpscares (Springtrap et les 4 fantômes), le nez, le ballon et les 5 gâteaux des mini-jeux | 2 à 6 (6 = the Nightmare night) |
-| FNAF 4 | `fnaf4.apworld` | porte gauche, porte droite, placard, fermer (Shift), lampe (Ctrl) | jumpscares (Nightmare Freddy, Bonnie, Chica, Foxy, Cupcake, Fredbear, Nightmare, Plushtrap), le nez de Freddy, gagner Fun with Plushtrap | 2 à 7 (6 = Night 6, 7 = Nightmare) |
+| FNAF 1 | `fnaf1.apworld` | porte gauche, porte droite, lumière gauche, lumière droite, caméras | jumpscares (Bonnie, Chica, Foxy, Freddy, Freddy après une panne), Golden Freddy (Custom Night 1/9/8/7), le nez de Freddy sur l'affiche du bureau | 2 à 6 (6 = nuit 6) |
+| FNAF 2 | `fnaf2.apworld` | masque, caméras, lampe, lumière du conduit gauche, lumière du conduit droit, boîte à musique | les 10 jumpscares (4 withered, 3 toys, Mangle, Golden Freddy, la Marionnette), le nez, et le défi hardcore des 666 honks | 2 à 6 (6 = nuit 6) |
+| FNAF 3 | `fnaf3.apworld` | caméras, leurre audio, fermeture des conduits, redémarrage audio / caméras / ventilation | jumpscares (Springtrap et les 4 fantômes), le nez, le ballon et les 5 gâteaux des mini-jeux | 2 à 6 (6 = nuit Nightmare) |
+| FNAF 4 | `fnaf4.apworld` | porte gauche, porte droite, placard, fermer (Shift), lampe (Ctrl) | jumpscares (Nightmare Freddy, Bonnie, Chica, Foxy, Cupcake, Fredbear, Nightmare, Plushtrap), le nez de Freddy, gagner Fun with Plushtrap | 2 à 7 (6 = nuit 6, 7 = Nightmare) |
 
-- **FNAF 1** : La Custom Night ne compte jamais comme une nuit de l'histoire.
-- **FNAF 2** : Pièges en plus : Music Box Jam, Dead Flashlight, Mask Malfunction. La triche C + D + "+" est bloquée.
-- **FNAF 4** : Option progressive_tools : en nuit 1, tes outils arrivent heure par heure. Le menu des triches est bloqué.
+- **FNAF 1** : la Custom Night ne compte jamais comme une nuit de l'histoire.
+- **FNAF 2** : pièges en plus : Music Box Jam, Dead Flashlight, Mask Malfunction. La triche C + D + "+" est bloquée.
+- **FNAF 4** : option progressive_tools : en nuit 1, tes outils arrivent heure par heure. Le menu des triches est bloqué.
 
 Sister Location n'est **pas encore pris en charge**.
 
