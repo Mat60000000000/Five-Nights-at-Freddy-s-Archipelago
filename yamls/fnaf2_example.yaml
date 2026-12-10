@@ -1,0 +1,50 @@
+name: Player2
+description: Five Nights at Freddy's 2 (APWorld 0.10.1)
+game: "Five Nights at Freddy's 2"
+requires:
+  version: 0.6.0
+
+"Five Nights at Freddy's 2":
+  # Last night to finish (= your goal)
+  last_night: 5
+  # One check per hour survived
+  hour_checks: false
+  # One check per animatronic jumpscare
+  jumpscare_checks: true
+  # Easier: jumpscare checks hold your abilities
+  jumpscare_abilities: false
+  # Check for honking Freddy's nose
+  honk_check: true
+  # Hardcore: 666 honks
+  honk666_check: false
+  # strict / normal / reckless
+  logic_difficulty: normal
+  # Abilities given at the start
+  starting_abilities: 0
+  # % of filler replaced by traps
+  trap_percentage: 20
+  # Traps that can appear
+  enabled_traps: ["Blackout", "Dead Flashlight", "Door Jam", "Mask Malfunction", "Music Box Jam", "Power Drain", "Static Burst"]
+  # Battery Pack = cancels your next trap
+  battery_packs: true
+  # short / normal / long
+  trap_duration: normal
+  # % of non-trap filler that are Battery Packs
+  battery_pack_percentage: 70
+  # DeathLink
+  death_link: false
+  # Custom logic per ability: preset (follow logic_difficulty) / night_1 ... / never
+  logic_freddy_mask: preset
+  logic_camera_monitor: preset
+  logic_flashlight: preset
+  logic_left_vent_light: preset
+  logic_right_vent_light: preset
+  logic_music_box: preset
+  # Trap weights (0 = never, 50 = default)
+  weight_power_drain: 50
+  weight_door_jam: 50
+  weight_blackout: 50
+  weight_static_burst: 50
+  weight_music_box_jam: 50
+  weight_dead_flashlight: 50
+  weight_mask_malfunction: 50

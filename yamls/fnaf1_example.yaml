@@ -1,0 +1,46 @@
+name: Player1
+description: Five Nights at Freddy's (APWorld 0.10.1)
+game: "Five Nights at Freddy's"
+requires:
+  version: 0.6.0
+
+"Five Nights at Freddy's":
+  # Last night to finish (= your goal)
+  last_night: 5
+  # One check per hour survived
+  hour_checks: false
+  # One check per animatronic jumpscare
+  jumpscare_checks: true
+  # Golden Freddy (Custom Night 1/9/8/7)
+  golden_freddy_check: false
+  # Easier: jumpscare checks hold your abilities
+  jumpscare_abilities: false
+  # Check for honking Freddy's nose
+  honk_check: true
+  # strict / normal / reckless
+  logic_difficulty: normal
+  # Abilities given at the start
+  starting_abilities: 0
+  # % of filler replaced by traps
+  trap_percentage: 20
+  # Traps that can appear
+  enabled_traps: ["Blackout", "Door Jam", "Power Drain", "Static Burst"]
+  # Battery Pack = cancels your next trap
+  battery_packs: true
+  # short / normal / long
+  trap_duration: normal
+  # % of non-trap filler that are Battery Packs
+  battery_pack_percentage: 70
+  # DeathLink
+  death_link: false
+  # Custom logic per ability: preset (follow logic_difficulty) / night_1 ... / never
+  logic_left_door: preset
+  logic_right_door: preset
+  logic_left_light: preset
+  logic_right_light: preset
+  logic_camera_monitor: preset
+  # Trap weights (0 = never, 50 = default)
+  weight_power_drain: 50
+  weight_door_jam: 50
+  weight_blackout: 50
+  weight_static_burst: 50
