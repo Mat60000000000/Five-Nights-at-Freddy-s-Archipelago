@@ -1,0 +1,18 @@
+name: Annonce Discord
+on:
+  release:
+    types: [published]
+jobs:
+  discord:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Envoyer l'annonce
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          TAG: ${{ github.event.release.tag_name }}
+          URL: ${{ github.event.release.html_url }}
+          BODY: ${{ github.event.release.body }}
+        run: |
+          jq -n --arg t "Nouvelle version : $TAG" --arg u "$URL" --arg d "${BODY:0:3500}" \
+            '{embeds:[{title:$t, url:$u, description:$d, color:15844367}]}' \
+          | curl -sf -H "Content-Type: application/json" -d @- "$WEBHOOK"
