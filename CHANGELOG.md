@@ -1,5 +1,12 @@
 # Historique des versions
 
+## 0.10.2
+
+- Le client reconnaît aussi les versions modifiées ou renommées des jeux (par exemple avec des sous-titres) :
+  d'abord par le nom du .exe (« FiveNightsatFreddys_SousTitresFR.exe »), sinon par le titre de la fenêtre.
+- FNAF 1 : le Honk fonctionne aussi avec ces versions modifiées.
+- Clients : FNAF 1 0.4.7, FNAF 2 0.4.5, FNAF 3 0.2.3, FNAF 4 0.1.20. Pas besoin de régénérer une partie en cours.
+
 ## 0.10.1 – première version publique
 
 - 4 APWorlds : FNAF 1, FNAF 2, FNAF 3 et FNAF 4 (un par jeu).

@@ -49,6 +49,62 @@ def out(msg=""):
 # --------------------------------------------------------------------------
 # Backend Windows
 # --------------------------------------------------------------------------
+def exe_matches(exe, name):
+    """Nom officiel, ou une version modifiee qui le prolonge sans chiffre :
+    FiveNightsatFreddys_SousTitresFR.exe compte pour FNAF 1, mais FiveNightsatFreddys2.exe non."""
+    e, n = exe.lower(), name.lower()
+    if e == n:
+        return True
+    if not (e.endswith(".exe") and n.endswith(".exe")):
+        return False
+    e, n = e[:-4], n[:-4]
+    return e.startswith(n) and len(e) > len(n) and not e[len(n)].isdigit()
+
+
+_NOT_GAME = ("chrome", "firefox", "edge", "opera", "brave", "youtube", "discord", "obs", "twitch",
+             "explorer", "archipelago", "client", "tracker", "notepad", "visual studio",
+             "sister", "pizzeria", "world", "ultimate", "help wanted", "security breach", "ruin")
+
+
+def title_matches(title, name):
+    """Titre de fenetre du jeu (« Five Nights at Freddy's 4 »), quel que soit le nom du .exe.
+    name = nom officiel du .exe (FiveNightsatFreddysN.exe)."""
+    t = (title or "").lower().replace("\u2019", "'").strip()
+    num = name.lower()[len("fivenightsatfreddys"):-4]
+    for base in ("five nights at freddy's", "five nights at freddys", "fnaf"):
+        off = base + (" " + num if num else "")
+        if t == off:
+            return True
+        rest = t[len(off):].lstrip(" _-:")
+        if t.startswith(off) and not t[len(off)].isalnum() and not (rest[:1].isdigit()) \
+                and not any(w in t for w in _NOT_GAME):
+            return True
+    return False
+
+
+def find_pid_by_title(name):
+    """pid d'une fenetre visible dont le titre est celui du jeu (exe renomme), sinon None."""
+    import ctypes
+    from ctypes import wintypes
+    u = ctypes.WinDLL("user32")
+    found = []
+    PROC = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+
+    def cb(hwnd, _l):
+        if u.IsWindowVisible(hwnd):
+            n = u.GetWindowTextLengthW(hwnd)
+            if n:
+                buf = ctypes.create_unicode_buffer(n + 1)
+                u.GetWindowTextW(hwnd, buf, n + 1)
+                if title_matches(buf.value, name):
+                    pid = wintypes.DWORD(0)
+                    u.GetWindowThreadProcessId(hwnd, ctypes.byref(pid))
+                    found.append(pid.value)
+        return True
+    u.EnumWindows(PROC(cb), 0)
+    return found[0] if found else None
+
+
 class WindowsBackend:
     def __init__(self, process_name):
         import ctypes
@@ -108,11 +164,16 @@ class WindowsBackend:
         pid = None
         ok = self.k.Process32FirstW(snap, ct.byref(pe))
         while ok:
-            if pe.szExeFile.lower() == name.lower():
+            if exe_matches(pe.szExeFile, name):
                 pid = pe.th32ProcessID
                 break
             ok = self.k.Process32NextW(snap, ct.byref(pe))
         self.k.CloseHandle(snap)
+        if pid is None:     # exe renomme (lol.exe…) : on cherche la fenetre par son titre
+            try:
+                pid = find_pid_by_title(name)
+            except Exception:
+                pid = None
         return pid
 
     def modules(self):

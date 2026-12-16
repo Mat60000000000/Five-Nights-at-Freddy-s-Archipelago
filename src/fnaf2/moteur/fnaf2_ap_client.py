@@ -35,7 +35,7 @@ from datetime import datetime
 
 GAME = "Five Nights at Freddy's 2"
 GAME_TAG = "FNAF 2"
-CLIENT_VERSION = "0.4.4"
+CLIENT_VERSION = "0.4.5"
 COMPATIBLE_WORLDS = ("0.4", "0.5", "0.6", "0.7", "0.8", "0.9", "0.10")
 AP_VERSION = {"major": 0, "minor": 6, "build": 8, "class": "Version"}
 EXE = "FiveNightsatFreddys2.exe"

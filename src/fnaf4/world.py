@@ -14,7 +14,7 @@ from .data import (THIS_GAME, ABILITIES, ABILITY_NAME_TO_ID, CAKE_GROUP, PLUSH_G
 from .options import FnafOptions
 from .web_world import FnafWebWorld
 
-WORLD_VERSION = "0.10.1"
+WORLD_VERSION = "0.10.2"
 
 
 class FnafLocation(Location):

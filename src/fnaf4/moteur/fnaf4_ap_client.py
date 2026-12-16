@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """
-fnaf4_ap_client.py - client Archipelago pour Five Nights at Freddy's 4 (version 0.1.19).
+fnaf4_ap_client.py - client Archipelago pour Five Nights at Freddy's 4 (version 0.1.20).
+0.1.20 : reconnait aussi les exe modifies (ex. FiveNightsatFreddys4_FR.exe).
 0.1.19 : option trap_duration (APWorld 0.10) : duree des pieges x0,5 / x1 / x2 (slot_data).
 0.1.18 : partie de M (10/12) : un clic sur l'AUTRE ecran pendant que le jeu est au premier plan etait traite comme
         un clic dans le jeu (et refuse en debut de nuit) : seuls les clics DANS la fenetre du jeu sont controles.
@@ -73,7 +74,7 @@ from datetime import datetime
 
 GAME = "Five Nights at Freddy's 4"
 GAME_TAG = "FNAF 4"
-CLIENT_VERSION = "0.1.19"
+CLIENT_VERSION = "0.1.20"
 COMPATIBLE_WORLDS = ("0.9", "0.10")
 AP_VERSION = {"major": 0, "minor": 6, "build": 8, "class": "Version"}
 EXE = "FiveNightsatFreddys4.exe"

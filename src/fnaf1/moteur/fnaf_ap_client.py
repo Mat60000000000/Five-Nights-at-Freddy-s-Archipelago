@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """
-fnaf_ap_client.py - client Archipelago pour Five Nights at Freddy's 1 (version 0.4.4).
+fnaf_ap_client.py - client Archipelago pour Five Nights at Freddy's 1 (version 0.4.7).
+0.4.7 : reconnait les exe modifies / renommes (titre de fenetre) ; Honk : teste tous les objets 8x8.
 
 Ce que fait le client :
   - se connecte au serveur Archipelago (adresse, nom du slot, mot de passe) ;
@@ -35,7 +36,7 @@ from collections import Counter, deque
 from datetime import datetime
 
 GAME = "Five Nights at Freddy's"
-CLIENT_VERSION = "0.4.5"
+CLIENT_VERSION = "0.4.7"
 WORLD_VERSION = "0.2.1"      # version de l'APWorld dont les numeros sont recopies ici
 COMPATIBLE_WORLDS = ("0.1", "0.2", "0.3", "0.4", "0.5", "0.6", "0.7", "0.8", "0.9", "0.10")
 AP_VERSION = {"major": 0, "minor": 6, "build": 8, "class": "Version"}
@@ -82,6 +83,7 @@ ANCHOR_SIZES = ((137, 196), (138, 196))               # l'image du bureau est a 
 ANCHOR_OFFSET = -72
 NOSE = (8, 8)                                          # zone du nez de Freddy sur l'affiche
 NOSE_TOL = 8
+DIAG_NOSE = False                                      # 0.4.7 : journal des clics pour regler le nez
 CUSTOM_PORTRAIT = (200, 200)                           # 4 portraits de l'ecran de la Custom Night
 GOLDEN_WINDOW = 15.0                                   # jeu ferme moins de 15 s apres cet ecran = 1987
 CUSTOM_TO_NIGHT = 30.0       # une nuit qui commence moins de 30 s apres l'ecran de la Custom Night = nuit 7
@@ -327,7 +329,7 @@ class GameLink(threading.Thread):
             fan = [o for o in objs if (o["w"], o["h"]) in ANCHOR_SIZES]
             ex["anchor"] = (min(o["addr"] for o in fan) + ANCHOR_OFFSET) if fan else None
             nose = [o for o in objs if (o["w"], o["h"]) == NOSE]
-            ex["nose"] = nose[0] if nose else None
+            ex["nose"] = nose or None
 
         def new_night_extras(objs):
             set_extras(objs); frames.clear(); ex["js_sent"] = False; ex["pending"] = None; ex["hours"] = 0
@@ -385,7 +387,8 @@ class GameLink(threading.Thread):
                 if ex["nose"] is None:
                     nose = [o for o in objs if (o["w"], o["h"]) == NOSE]
                     if nose:
-                        ex["nose"] = nose[0]
+                        ex["nose"] = nose
+                        out("(nez de Freddy repere : %d objet(s) 8x8)" % len(nose))
                 if ex["anchor"] is None:
                     fan = [o for o in objs if (o["w"], o["h"]) in ANCHOR_SIZES]
                     if fan:
@@ -487,16 +490,28 @@ class GameLink(threading.Thread):
                 if (ex["nose"] is None or ex["anchor"] is None) and not ex["xbusy"] and t - ex["xlast"] > 3:
                     ex["xbusy"] = True; ex["xlast"] = t
                     threading.Thread(target=extras_scan, daemon=True).start()
+                if u32 is not None and ex["nose"] is None and DIAG_NOSE and not ex.get("nose_warned") \
+                        and u32.GetAsyncKeyState(0x01) & 0x8000:
+                    ex["nose_warned"] = True
+                    out("(clic, mais le nez de Freddy n'est pas encore repere en memoire)")
                 if u32 is not None and ex["nose"] is not None:
                     md = bool(u32.GetAsyncKeyState(0x01) & 0x8000)
                     if md and not ex["mouse"]:
                         p = _PT(); u32.GetCursorPos(ctypes.byref(p))
                         gp = game_point(p.x, p.y)
                         gx, gy = gp if gp else (-999, -999)
-                        n = ex["nose"]; L, T = rd(n["fl"]), rd(n["ft"])
-                        if L is not None and T is not None and \
-                                L - NOSE_TOL <= gx <= L + n["w"] + NOSE_TOL and T - NOSE_TOL <= gy <= T + n["h"] + NOSE_TOL:
-                            extra_event("honk", "clic sur le nez")
+                        # plusieurs objets 8x8 possibles (versions modifiees, ex. sous-titres) : on les teste tous
+                        for n in ex["nose"]:
+                            L, T = rd(n["fl"]), rd(n["ft"])
+                            if (L, T) == (0, 0):      # objets 8x8 inactifs (coin de l'ecran) : jamais le nez
+                                continue
+                            if L is not None and T is not None and \
+                                    L - NOSE_TOL <= gx <= L + n["w"] + NOSE_TOL and T - NOSE_TOL <= gy <= T + n["h"] + NOSE_TOL:
+                                extra_event("honk", "clic sur le nez")
+                                break
+                        else:
+                            if gp and DIAG_NOSE:
+                                out("(clic a %d,%d ; nez a %s)" % (gx, gy, [(rd(n["fl"]), rd(n["ft"])) for n in ex["nose"]]))
                     ex["mouse"] = md
                 # 1 ter) checks horaires (au temps ecoule ; la victoire envoie de toute facon toutes les heures)
                 el = t - night_start
@@ -1085,7 +1100,12 @@ def cheat_block_process():
                     name = os.path.basename(buf.value).lower()
                 k.CloseHandle(h)
             names[pid.value] = name
-        return names[pid.value] == "fivenightsatfreddys.exe"
+        from fnaf_scanner import exe_matches, title_matches
+        if exe_matches(names[pid.value], "FiveNightsatFreddys.exe"):
+            return True
+        buf = ctypes.create_unicode_buffer(256)        # exe renomme : titre de la fenetre
+        u.GetWindowTextW(ctypes.c_void_p(u.GetForegroundWindow()), buf, 256)
+        return title_matches(buf.value, "FiveNightsatFreddys.exe")
 
     hooks = {}
 
