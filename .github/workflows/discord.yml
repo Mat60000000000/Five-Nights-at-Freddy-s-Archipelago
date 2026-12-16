@@ -12,7 +12,7 @@ jobs:
           WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           TAG: ${{ github.event.release.tag_name || 'test' }}
           URL: ${{ github.event.release.html_url || 'https://github.com/Mat60000000000/Five-Nights-at-Freddy-s-Archipelago/releases/latest' }}
-          BODY: ${{ github.event.release.body || 'Message de test : si tu lis ceci, les annonces fonctionnent !' }}
+          BODY: ${{ github.event.release.body || 'Message de test - si tu lis ceci, les annonces fonctionnent !' }}
         run: |
           jq -n --arg t "Nouvelle version : $TAG" --arg u "$URL" --arg d "${BODY:0:3500}" \
             '{embeds:[{title:$t, url:$u, description:$d, color:15844367}]}' \
