@@ -17,3 +17,7 @@ jobs:
           jq -n --arg t "Nouvelle version : $TAG" --arg u "$URL" --arg d "${BODY:0:3500}" \
             '{embeds:[{title:$t, url:$u, description:$d, color:15844367}]}' \
           | curl -sf -H "Content-Type: application/json" -d @- "$WEBHOOK"
+          # 2e message : le lien seul, pour que Discord affiche l'apercu GitHub (pseudo + projet)
+          sleep 1
+          jq -n --arg c "$URL" '{content:$c}' \
+          | curl -sf -H "Content-Type: application/json" -d @- "$WEBHOOK"
